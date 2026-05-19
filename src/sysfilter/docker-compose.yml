@@ -1,0 +1,35 @@
+services:
+  nginx-container:
+    image: nginx:latest
+    container_name: nginx-container
+    ports:
+      - "80:80"
+    restart: always
+
+  mysql-container:
+    image: mysql:8.0
+    container_name: mysql-container
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: thesis_db
+    ports:
+      - "3306:3306"
+    restart: always
+
+  memcached-container:
+    image: memcached:latest
+    container_name: memcached-container
+    ports:
+      - "11212:11211"  # Changed host port to 11212
+    restart: always
+
+  # BIND9 requires a slightly different setup for DNS ports
+  bind9-container:
+    image: ubuntu/bind9:latest
+    container_name: bind9-container
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    environment:
+      - BIND9_USER=root
+    restart: always

@@ -1,0 +1,149 @@
+vboxuser@Thesis:~/Desktop/syscall-thesis$ python3 /home/vboxuser/Desktop/syscall-thesis/syscall-results/seccomp_profiles/delete_syscalls.py
+--- Starting Seccomp Refinement ---
+98
+55
+[+] Processed: bind9_dynamic.json
+    - Before: 67 syscalls
+    - After:  114 syscalls (+47)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: nginx_dynamic.json
+    - Before: 126 syscalls
+    - After:  147 syscalls (+21)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: memcached_static.json
+    - Before: 292 syscalls
+    - After:  272 syscalls (-20)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: bind9_hybrid.json
+    - Before: 293 syscalls
+    - After:  273 syscalls (-20)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: nginx_hybrid.json
+    - Before: 292 syscalls
+    - After:  272 syscalls (-20)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: bind9_static.json
+    - Before: 292 syscalls
+    - After:  272 syscalls (-20)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: docker_default_seccomp_policy.json
+    - Before: 360 syscalls
+    - After:  363 syscalls (+3)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: nginx_static.json
+    - Before: 292 syscalls
+    - After:  272 syscalls (-20)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: memcached_hybrid.json
+    - Before: 293 syscalls
+    - After:  273 syscalls (-20)
+    - Status: Dangerous stripped, Essentials ensured
+
+[+] Processed: memcached_dynamic.json
+    - Before: 51 syscalls
+    - After:  106 syscalls (+55)
+    - Status: Dangerous stripped, Essentials ensured
+
+--- Refinement Complete. Files saved to /home/vboxuser/Desktop/syscall-thesis/syscall-results/refined_profiles ---
+
+
+vboxuser@Thesis:~/Desktop/syscall-thesis$ python3 /home/vboxuser/Desktop/syscall-thesis/syscall-results/seccomp_profiles/surface_attack_reduction.py
+============================================================
+ Surface Attack Reduction Analysis
+============================================================
+Kernel syscalls detected: 363
+
+------------------------------------------------------------
+Profile: bind9_dynamic.json
+Allowed syscalls : 114
+Blocked syscalls : 252
+Reduction        : 69.42%
+------------------------------------------------------------
+Profile: bind9_hybrid.json
+Allowed syscalls : 273
+Blocked syscalls : 93
+Reduction        : 25.62%
+------------------------------------------------------------
+Profile: bind9_static.json
+Allowed syscalls : 272
+Blocked syscalls : 94
+Reduction        : 25.90%
+------------------------------------------------------------
+Profile: docker_default_seccomp_policy.json
+Allowed syscalls : 425
+Blocked syscalls : 31
+Reduction        : 8.54%
+------------------------------------------------------------
+Profile: memcached_dynamic.json
+Allowed syscalls : 106
+Blocked syscalls : 260
+Reduction        : 71.63%
+------------------------------------------------------------
+Profile: memcached_hybrid.json
+Allowed syscalls : 273
+Blocked syscalls : 93
+Reduction        : 25.62%
+------------------------------------------------------------
+Profile: memcached_static.json
+Allowed syscalls : 272
+Blocked syscalls : 94
+Reduction        : 25.90%
+------------------------------------------------------------
+Profile: nginx_dynamic.json
+Allowed syscalls : 147
+Blocked syscalls : 220
+Reduction        : 60.61%
+------------------------------------------------------------
+Profile: nginx_hybrid.json
+Allowed syscalls : 272
+Blocked syscalls : 94
+Reduction        : 25.90%
+------------------------------------------------------------
+Profile: nginx_static.json
+Allowed syscalls : 272
+Blocked syscalls : 94
+Reduction        : 25.90%
+============================================================
+
+
+vboxuser@Thesis:~/Desktop/syscall-thesis/syscall-results$ python3 /home/vboxuser/Desktop/syscall-thesis/syscall-results/seccomp_profiles/map_profile_to_cve.py
+[+] Total CVE mapping entries in dataset: 49
+[+] Detailed table saved to: Detailed_CVE_Mitigation_Table_After_Docker_Default_final2.csv
+
+--- Summary of Mitigation Results ---
+                           Profile  Total CVEs Mitigated
+                bind9_dynamic.json                    29
+                 bind9_hybrid.json                    14
+                 bind9_static.json                    14
+docker_default_seccomp_policy.json                     8
+            memcached_dynamic.json                    29
+             memcached_hybrid.json                    13
+             memcached_static.json                    14
+                nginx_dynamic.json                    26
+                 nginx_hybrid.json                    14
+                 nginx_static.json                    14
+
+
+vboxuser@Thesis:~/Desktop/syscall-thesis/syscall-results$ python3 /home/vboxuser/Desktop/syscall-thesis/syscall-results/evaluate_risk.py
+1. Loading syscall risk weights...
+ -> Successfully loaded 185 syscall weights.
+
+2. Evaluating profiles in 'refined_profiles/'...
+
+3. Evaluation Complete! Results saved to 'profile_risk_evaluation.csv'
+
+--- Top 5 Safest Profiles ---
+     Profile Name  Allowed Syscalls  Cumulative Risk Score  Unmapped Syscalls
+memcached_dynamic               106                11.1972                 24
+    bind9_dynamic               114                12.0344                 26
+    nginx_dynamic               147                13.5906                 52
+ memcached_static               272                25.1941                120
+     nginx_hybrid               272                25.1941                120

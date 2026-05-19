@@ -1,0 +1,31 @@
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: always
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    volumes:
+      - ./gitea-data:/data
+    networks:
+      - gitea-net
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:latest
+    container_name: gitea-nginx
+    security_opt:
+      - seccomp=../log.json
+    depends_on:
+      - gitea
+    ports:
+      - "8080:80"   # avoid port 80 conflict
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - gitea-net
+
+networks:
+  gitea-net:

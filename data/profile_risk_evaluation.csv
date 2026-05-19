@@ -1,0 +1,11 @@
+Profile Name,Allowed Syscalls,Cumulative Risk Score,Unmapped Syscalls
+memcached_dynamic,106,11.1972,24
+bind9_dynamic,114,12.0344,26
+nginx_dynamic,147,13.5906,52
+memcached_static,272,25.1941,120
+nginx_hybrid,272,25.1941,120
+bind9_static,272,25.1941,120
+nginx_static,272,25.1941,120
+bind9_hybrid,273,25.2471,120
+memcached_hybrid,273,25.4974,120
+docker_default_seccomp_policy,424,30.2535,249

@@ -1,0 +1,9 @@
+services:
+  memcached:
+    image: memcached:latest
+    container_name: memcached-profile
+    security_opt:
+      - seccomp=./log.json
+    # Map host port 11213 to the actual memcached service port 11211
+    ports:
+      - "11213:11211"

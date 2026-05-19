@@ -1,0 +1,66 @@
+[*] Phase 1: Baseline GET/SET (mixed workload) STATIC
+Writing results to stdout
+[RUN #1] Preparing benchmark client...
+[RUN #1] Launching threads now...
+[RUN #1 52%,   1 secs]  2 threads 10 conns:       52165 ops,   52080 (avg:   52080) ops/sec, 3.15MB/sec (avg: 3.15MB/sec),  1.91 (avg:  1.91) msec latency
+[RUN #1 100%,   1 secs]  0 threads 10 conns:      100000 ops,   52080 (avg:   56388) ops/sec, 3.15MB/sec (avg: 3.55MB/sec),  1.91 (avg:  1.77) msec latency
+
+2         Threads
+10        Connections per thread
+5000      Requests per client
+
+
+ALL STATS
+============================================================================================================================
+Type         Ops/sec     Hits/sec   Misses/sec    Avg. Latency     p50 Latency     p99 Latency   p99.9 Latency       KB/sec 
+----------------------------------------------------------------------------------------------------------------------------
+Sets        17994.80          ---          ---         1.76969         0.87100        11.77500        23.80700      1738.00 
+Gets        17994.80      1998.14     15996.66         1.77306         0.87100        11.77500        23.03900       579.56 
+Waits           0.00          ---          ---             ---             ---             ---             ---          --- 
+Totals      35989.61      1998.14     15996.66         1.77138         0.87100        11.77500        23.03900      2317.56 
+
+
+[*] Phase 1: Baseline GET/SET (mixed workload) DYNAMIC
+Writing results to stdout
+[RUN #1] Preparing benchmark client...
+[RUN #1] Launching threads now...
+[RUN #1 47%,   1 secs]  2 threads 10 conns:       46955 ops,   46775 (avg:   46775) ops/sec, 2.82MB/sec (avg: 2.82MB/sec),  2.12 (avg:  2.12) msec latency
+[RUN #1 100%,   1 secs]  2 threads 10 conns:       99690 ops,   53792 (avg:   50242) ops/sec, 3.51MB/sec (avg: 3.16MB/sec),  1.86 (avg:  1.99) msec latency
+[RUN #1 100%,   1 secs]  0 threads 10 conns:      100000 ops,   53792 (avg:   50348) ops/sec, 3.51MB/sec (avg: 3.17MB/sec),  1.86 (avg:  1.98) msec latency
+
+2         Threads
+10        Connections per thread
+5000      Requests per client
+
+
+ALL STATS
+============================================================================================================================
+Type         Ops/sec     Hits/sec   Misses/sec    Avg. Latency     p50 Latency     p99 Latency   p99.9 Latency       KB/sec 
+----------------------------------------------------------------------------------------------------------------------------
+Sets        25164.37          ---          ---         1.99077         0.93500        12.60700        23.67900      2430.47 
+Gets        25164.37      2816.40     22347.98         1.97436         0.92700        12.60700        23.55100       812.44 
+Waits           0.00          ---          ---             ---             ---             ---             ---          --- 
+Totals      50328.75      2816.40     22347.98         1.98257         0.92700        12.60700        23.55100      3242.90 
+
+
+
+[*] Phase 1: Baseline GET/SET (mixed workload) HYBRID
+Writing results to stdout
+[RUN #1] Preparing benchmark client...
+[RUN #1] Launching threads now...
+[RUN #1 56%,   0 secs]  2 threads 10 conns:       55585 ops,   55594 (avg:   55594) ops/sec, 3.39MB/sec (avg: 3.39MB/sec),  1.79 (avg:  1.79) msec latency
+[RUN #1 100%,   1 secs]  0 threads 10 conns:      100000 ops,   55594 (avg:   55082) ops/sec, 3.39MB/sec (avg: 3.48MB/sec),  1.79 (avg:  1.81) msec latency
+
+2         Threads
+10        Connections per thread
+5000      Requests per client
+
+
+ALL STATS
+============================================================================================================================
+Type         Ops/sec     Hits/sec   Misses/sec    Avg. Latency     p50 Latency     p99 Latency   p99.9 Latency       KB/sec 
+----------------------------------------------------------------------------------------------------------------------------
+Sets        60780.22          ---          ---         1.81633         0.84700        12.47900        20.47900      5870.37 
+Gets        60780.22      7134.38     53645.84         1.80929         0.84700        12.47900        20.35100      1991.78 
+Waits           0.00          ---          ---             ---             ---             ---             ---          --- 
+Totals     121560.45      7134.38     53645.84         1.81281         0.84700        12.47900        20.35100      7862.15 

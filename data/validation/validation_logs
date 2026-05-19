@@ -1,0 +1,462 @@
+vboxuser@Thesis:~/Desktop/syscall-thesis$ chmod +x validate_profiles.sh
+vboxuser@Thesis:~/Desktop/syscall-thesis$ ./validate_profiles.sh bind9
+
+====================================================
+ Testing BIND9 with profile: STATIC
+====================================================
+[*] Starting container...
+[*] Phase 1: UDP resolution baseline...
+[*] Phase 2: TCP DNS stress...
+[*] Phase 3: Mixed query types...
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost A google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 30050
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 2dd330aa6fa991890100000069ffa651921b4766d2ec6b3d (good)
+;; QUESTION SECTION:
+;google.com.                    IN      A
+
+;; Query time: 3 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:37 +05 2026
+;; MSG SIZE  rcvd: 67
+
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost AAAA google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15948
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: f5815146e99c0a600100000069ffa651a09824a0d4d450b9 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      AAAA
+
+;; ANSWER SECTION:
+google.com.             300     IN      AAAA    2a00:1450:4005:802::200e
+
+;; Query time: 135 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:37 +05 2026
+;; MSG SIZE  rcvd: 95
+
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost MX google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55693
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 1f2ae210ca812e430100000069ffa6517d1ee618f34818a9 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      MX
+
+;; ANSWER SECTION:
+google.com.             300     IN      MX      10 smtp.google.com.
+
+;; Query time: 39 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:37 +05 2026
+;; MSG SIZE  rcvd: 88
+
+[*] Phase 4: Burst query load...
+[*] Phase 5: Timeout simulation...
+[*] Syscall diversity phase (forcing kernel coverage)...
+[PASS] Workload execution successful.
+[*] Checking kernel Seccomp violations...
+[PASS] No kernel Seccomp violations detected.
+
+====================================================
+ Testing BIND9 with profile: DYNAMIC
+====================================================
+[*] Starting container...
+[*] Phase 1: UDP resolution baseline...
+[*] Phase 2: TCP DNS stress...
+[*] Phase 3: Mixed query types...
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost A google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 34612
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 887976a0441bf47a0100000069ffa656043a08118ad776b6 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      A
+
+;; Query time: 0 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:42 +05 2026
+;; MSG SIZE  rcvd: 67
+
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost AAAA google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 31112
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 58fa9b48091d67cc0100000069ffa6562e5d61505235c07d (good)
+;; QUESTION SECTION:
+;google.com.                    IN      AAAA
+
+;; ANSWER SECTION:
+google.com.             300     IN      AAAA    2a00:1450:4005:802::200e
+
+;; Query time: 139 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:42 +05 2026
+;; MSG SIZE  rcvd: 95
+
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost MX google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25062
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: fcdecef817917c590100000069ffa657b17f2c60a8918f80 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      MX
+
+;; ANSWER SECTION:
+google.com.             300     IN      MX      10 smtp.google.com.
+
+;; Query time: 47 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:43 +05 2026
+;; MSG SIZE  rcvd: 88
+
+[*] Phase 4: Burst query load...
+[*] Phase 5: Timeout simulation...
+[*] Syscall diversity phase (forcing kernel coverage)...
+[PASS] Workload execution successful.
+[*] Checking kernel Seccomp violations...
+[PASS] No kernel Seccomp violations detected.
+
+====================================================
+ Testing BIND9 with profile: HYBRID
+====================================================
+[*] Starting container...
+[*] Phase 1: UDP resolution baseline...
+[*] Phase 2: TCP DNS stress...
+[*] Phase 3: Mixed query types...
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost A google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 14940
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 4fd731a74d9388800100000069ffa65c86b373f6fb8e5ce9 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      A
+
+;; Query time: 0 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:48 +05 2026
+;; MSG SIZE  rcvd: 67
+
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost AAAA google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2481
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 24767a8e0b564b020100000069ffa65c25c4da8c6dafbab9 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      AAAA
+
+;; ANSWER SECTION:
+google.com.             300     IN      AAAA    2a00:1450:4005:802::200e
+
+;; Query time: 187 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:48 +05 2026
+;; MSG SIZE  rcvd: 95
+
+
+; <<>> DiG 9.18.47-1~deb12u1-Debian <<>> @localhost MX google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33317
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 48b4c251b904bbf10100000069ffa65cddff693eefc20330 (good)
+;; QUESTION SECTION:
+;google.com.                    IN      MX
+
+;; ANSWER SECTION:
+google.com.             300     IN      MX      10 smtp.google.com.
+
+;; Query time: 31 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Sun May 10 02:25:48 +05 2026
+;; MSG SIZE  rcvd: 88
+
+[*] Phase 4: Burst query load...
+[*] Phase 5: Timeout simulation...
+[*] Syscall diversity phase (forcing kernel coverage)...
+[PASS] Workload execution successful.
+[*] Checking kernel Seccomp violations...
+[PASS] No kernel Seccomp violations detected.
+
+[*] Matrix Validation Complete!
+vboxuser@Thesis:~/Desktop/syscall-thesis$ ./validate_profiles.sh nginx
+
+====================================================
+ Testing NGINX with profile: STATIC
+====================================================
+[*] Starting container...
+[*] Phase 1: Basic HTTP correctness (GET, HEAD, range)...
+200HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Sat, 09 May 2026 21:26:28 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Tue, 07 Apr 2026 11:37:12 GMT
+Connection: keep-alive
+ETag: "69d4ec68-380"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+[*] Phase 2: Light Load (baseline epoll behavior)...
+Running 5s test @ http://localhost:8080/
+  1 threads and 10 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     1.88ms    2.32ms  36.86ms   89.16%
+    Req/Sec     7.25k     1.74k   10.16k    72.00%
+  36223 requests in 5.02s, 39.17MB read
+Requests/sec:   7212.72
+Transfer/sec:      7.80MB
+[*] Phase 3: Medium Load (event loop stress)...
+Running 10s test @ http://localhost:8080/
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     2.27ms    2.27ms  41.12ms   87.43%
+    Req/Sec    13.32k     2.36k   18.17k    69.00%
+  265754 requests in 10.03s, 287.40MB read
+Requests/sec:  26484.40
+Transfer/sec:     28.64MB
+[*] Phase 4: Heavy Load (stress + socket churn)...
+Running 15s test @ http://localhost:8080/
+  4 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     5.97ms    6.09ms  94.20ms   88.63%
+    Req/Sec    10.22k     2.99k   18.32k    73.50%
+  613122 requests in 15.10s, 663.07MB read
+Requests/sec:  40602.90
+Transfer/sec:     43.91MB
+[*] Phase 5: Connection churn test (accept4/socket stress)...
+[*] Phase 6: Slow request simulation (timing + epoll timeout)...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   153  100   153    0     0  62068      0 --:--:-- --:--:-- --:--:-- 76500
+[*] Phase 7: Reload + signal path validation...
+2026/05/09 21:26:58 [notice] 37#37: signal process started
+[*] Syscall diversity phase (forcing kernel coverage)...
+[*] Syscall pressure phase (scheduler + IO contention)...
+[PASS] Workload execution successful.
+[*] Checking kernel Seccomp violations...
+[PASS] No kernel Seccomp violations detected.
+
+====================================================
+ Testing NGINX with profile: DYNAMIC
+====================================================
+[*] Starting container...
+[*] Phase 1: Basic HTTP correctness (GET, HEAD, range)...
+200HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Sat, 09 May 2026 21:27:05 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Tue, 07 Apr 2026 11:37:12 GMT
+Connection: keep-alive
+ETag: "69d4ec68-380"
+Accept-Ranges: bytes
+
+curl: (18) transfer closed with 896 bytes remaining to read
+[*] Phase 2: Light Load (baseline epoll behavior)...
+Running 5s test @ http://localhost:8080/
+  1 threads and 10 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.00us    0.00us   0.00us    -nan%
+    Req/Sec     0.00      0.00     0.00      -nan%
+  0 requests in 5.02s, 5.27MB read
+  Socket errors: connect 0, read 23204, write 0, timeout 0
+Requests/sec:      0.00
+Transfer/sec:      1.05MB
+[*] Phase 3: Medium Load (event loop stress)...
+Running 10s test @ http://localhost:8080/
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.00us    0.00us   0.00us    -nan%
+    Req/Sec     0.00      0.00     0.00      -nan%
+  0 requests in 10.03s, 26.69MB read
+  Socket errors: connect 0, read 117610, write 0, timeout 0
+Requests/sec:      0.00
+Transfer/sec:      2.66MB
+[*] Phase 4: Heavy Load (stress + socket churn)...
+Running 15s test @ http://localhost:8080/
+  4 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     0.00us    0.00us   0.00us    -nan%
+    Req/Sec     0.00      0.00     0.00      -nan%
+  0 requests in 15.10s, 40.16MB read
+  Socket errors: connect 0, read 176917, write 0, timeout 0
+Requests/sec:      0.00
+Transfer/sec:      2.66MB
+[*] Phase 5: Connection churn test (accept4/socket stress)...
+[*] Phase 6: Slow request simulation (timing + epoll timeout)...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   153  100   153    0     0  64666      0 --:--:-- --:--:-- --:--:-- 76500
+[*] Phase 7: Reload + signal path validation...
+2026/05/09 21:27:35 [notice] 28#28: signal process started
+[*] Syscall diversity phase (forcing kernel coverage)...
+[*] Syscall pressure phase (scheduler + IO contention)...
+[PASS] Workload execution successful.
+[*] Checking kernel Seccomp violations...
+[PASS] No kernel Seccomp violations detected.
+
+====================================================
+ Testing NGINX with profile: HYBRID
+====================================================
+[*] Starting container...
+[*] Phase 1: Basic HTTP correctness (GET, HEAD, range)...
+200HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Sat, 09 May 2026 21:27:48 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Tue, 07 Apr 2026 11:37:12 GMT
+Connection: keep-alive
+ETag: "69d4ec68-380"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+[*] Phase 2: Light Load (baseline epoll behavior)...
+Running 5s test @ http://localhost:8080/
+  1 threads and 10 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     2.19ms    2.59ms  23.57ms   87.50%
+    Req/Sec     6.41k     1.81k   10.06k    62.00%
+  32056 requests in 5.03s, 34.67MB read
+Requests/sec:   6374.78
+Transfer/sec:      6.89MB
+[*] Phase 3: Medium Load (event loop stress)...
+Running 10s test @ http://localhost:8080/
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     3.32ms    3.72ms  58.73ms   88.02%
+    Req/Sec     9.82k     2.76k   17.80k    67.84%
+  195878 requests in 10.07s, 211.83MB read
+Requests/sec:  19455.77
+Transfer/sec:     21.04MB
+[*] Phase 4: Heavy Load (stress + socket churn)...
+Running 15s test @ http://localhost:8080/
+  4 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     6.88ms    6.90ms 125.36ms   88.74%
+    Req/Sec     8.74k     2.57k   19.72k    72.99%
+  522454 requests in 15.04s, 565.01MB read
+Requests/sec:  34729.61
+Transfer/sec:     37.56MB
+[*] Phase 5: Connection churn test (accept4/socket stress)...
+[*] Phase 6: Slow request simulation (timing + epoll timeout)...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   153  100   153    0     0  70898      0 --:--:-- --:--:-- --:--:-- 76500
+[*] Phase 7: Reload + signal path validation...
+2026/05/09 21:28:19 [notice] 37#37: signal process started
+[*] Syscall diversity phase (forcing kernel coverage)...
+[*] Syscall pressure phase (scheduler + IO contention)...
+[PASS] Workload execution successful.
+[*] Checking kernel Seccomp violations...
+[PASS] No kernel Seccomp violations detected.
+
+[*] Matrix Validation Complete!
+

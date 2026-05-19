@@ -1,0 +1,176 @@
+Profile,Blocked Syscall(s),Mitigated CVE(s)
+bind9_dynamic.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+bind9_dynamic.json,adjtimex,CVE-2018-11508
+bind9_dynamic.json,bpf,CVE-2016-2383
+bind9_dynamic.json,clock_nanosleep,"CVE-2018-13053, CVE-2009-2767"
+bind9_dynamic.json,inotify_add_watch,CVE-2019-9857
+bind9_dynamic.json,inotify_init1,CVE-2010-4250
+bind9_dynamic.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+bind9_dynamic.json,ioprio_get,CVE-2016-7911
+bind9_dynamic.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+bind9_dynamic.json,mount,CVE-2014-5207
+bind9_dynamic.json,mq_notify,CVE-2017-11176
+bind9_dynamic.json,perf_event_open,CVE-2017-6001
+bind9_dynamic.json,pivot_root,CVE-2014-7970
+bind9_dynamic.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+bind9_dynamic.json,restart_syscall,CVE-2014-3180
+bind9_dynamic.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+bind9_dynamic.json,sched_getattr,CVE-2014-9903
+bind9_dynamic.json,sched_setaffinity,CVE-2021-26708
+bind9_dynamic.json,semctl,CVE-2010-4083
+bind9_dynamic.json,"semget, msgget, shmget","CVE-2015-7613, CVE-2017-5669"
+bind9_dynamic.json,set_thread_area,CVE-2014-8133
+bind9_dynamic.json,setreuid,CVE-2011-3145
+bind9_dynamic.json,setresuid,CVE-2019-18684
+bind9_dynamic.json,"setxattr, removexattr","CVE-2011-1090, CVE-2018-12233"
+bind9_dynamic.json,shmat,CVE-2017-5669
+bind9_dynamic.json,shmctl,"CVE-2009-0859, CVE-2010-4072"
+bind9_dynamic.json,sigaltstack,CVE-2009-2847
+bind9_dynamic.json,splice,CVE-2009-1961
+bind9_dynamic.json,splice,CVE-2026-31431
+bind9_hybrid.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+bind9_hybrid.json,adjtimex,CVE-2018-11508
+bind9_hybrid.json,bpf,CVE-2016-2383
+bind9_hybrid.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+bind9_hybrid.json,ioprio_get,CVE-2016-7911
+bind9_hybrid.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+bind9_hybrid.json,mount,CVE-2014-5207
+bind9_hybrid.json,perf_event_open,CVE-2017-6001
+bind9_hybrid.json,pivot_root,CVE-2014-7970
+bind9_hybrid.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+bind9_hybrid.json,restart_syscall,CVE-2014-3180
+bind9_hybrid.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+bind9_hybrid.json,sched_getattr,CVE-2014-9903
+bind9_hybrid.json,set_thread_area,CVE-2014-8133
+bind9_static.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+bind9_static.json,adjtimex,CVE-2018-11508
+bind9_static.json,bpf,CVE-2016-2383
+bind9_static.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+bind9_static.json,ioprio_get,CVE-2016-7911
+bind9_static.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+bind9_static.json,mount,CVE-2014-5207
+bind9_static.json,perf_event_open,CVE-2017-6001
+bind9_static.json,pivot_root,CVE-2014-7970
+bind9_static.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+bind9_static.json,restart_syscall,CVE-2014-3180
+bind9_static.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+bind9_static.json,sched_getattr,CVE-2014-9903
+bind9_static.json,set_thread_area,CVE-2014-8133
+docker_default_seccomp_policy.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+docker_default_seccomp_policy.json,bpf,CVE-2016-2383
+docker_default_seccomp_policy.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+docker_default_seccomp_policy.json,mount,CVE-2014-5207
+docker_default_seccomp_policy.json,perf_event_open,CVE-2017-6001
+docker_default_seccomp_policy.json,pivot_root,CVE-2014-7970
+docker_default_seccomp_policy.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+docker_default_seccomp_policy.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+memcached_dynamic.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+memcached_dynamic.json,adjtimex,CVE-2018-11508
+memcached_dynamic.json,bpf,CVE-2016-2383
+memcached_dynamic.json,inotify_add_watch,CVE-2019-9857
+memcached_dynamic.json,inotify_init1,CVE-2010-4250
+memcached_dynamic.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+memcached_dynamic.json,ioprio_get,CVE-2016-7911
+memcached_dynamic.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+memcached_dynamic.json,mount,CVE-2014-5207
+memcached_dynamic.json,mq_notify,CVE-2017-11176
+memcached_dynamic.json,perf_event_open,CVE-2017-6001
+memcached_dynamic.json,pivot_root,CVE-2014-7970
+memcached_dynamic.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+memcached_dynamic.json,readlink,CVE-2011-4077
+memcached_dynamic.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+memcached_dynamic.json,sched_getattr,CVE-2014-9903
+memcached_dynamic.json,sched_setaffinity,CVE-2021-26708
+memcached_dynamic.json,semctl,CVE-2010-4083
+memcached_dynamic.json,"semget, msgget, shmget","CVE-2015-7613, CVE-2017-5669"
+memcached_dynamic.json,sendmmsg,CVE-2011-4594
+memcached_dynamic.json,set_thread_area,CVE-2014-8133
+memcached_dynamic.json,setreuid,CVE-2011-3145
+memcached_dynamic.json,setresuid,CVE-2019-18684
+memcached_dynamic.json,"setxattr, removexattr","CVE-2011-1090, CVE-2018-12233"
+memcached_dynamic.json,shmat,CVE-2017-5669
+memcached_dynamic.json,shmctl,"CVE-2009-0859, CVE-2010-4072"
+memcached_dynamic.json,sigaltstack,CVE-2009-2847
+memcached_dynamic.json,splice,CVE-2009-1961
+memcached_dynamic.json,splice,CVE-2026-31431
+memcached_hybrid.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+memcached_hybrid.json,adjtimex,CVE-2018-11508
+memcached_hybrid.json,bpf,CVE-2016-2383
+memcached_hybrid.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+memcached_hybrid.json,ioprio_get,CVE-2016-7911
+memcached_hybrid.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+memcached_hybrid.json,mount,CVE-2014-5207
+memcached_hybrid.json,perf_event_open,CVE-2017-6001
+memcached_hybrid.json,pivot_root,CVE-2014-7970
+memcached_hybrid.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+memcached_hybrid.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+memcached_hybrid.json,sched_getattr,CVE-2014-9903
+memcached_hybrid.json,set_thread_area,CVE-2014-8133
+memcached_static.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+memcached_static.json,adjtimex,CVE-2018-11508
+memcached_static.json,bpf,CVE-2016-2383
+memcached_static.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+memcached_static.json,ioprio_get,CVE-2016-7911
+memcached_static.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+memcached_static.json,mount,CVE-2014-5207
+memcached_static.json,perf_event_open,CVE-2017-6001
+memcached_static.json,pivot_root,CVE-2014-7970
+memcached_static.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+memcached_static.json,restart_syscall,CVE-2014-3180
+memcached_static.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+memcached_static.json,sched_getattr,CVE-2014-9903
+memcached_static.json,set_thread_area,CVE-2014-8133
+nginx_dynamic.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+nginx_dynamic.json,adjtimex,CVE-2018-11508
+nginx_dynamic.json,bpf,CVE-2016-2383
+nginx_dynamic.json,clock_nanosleep,"CVE-2018-13053, CVE-2009-2767"
+nginx_dynamic.json,inotify_add_watch,CVE-2019-9857
+nginx_dynamic.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+nginx_dynamic.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+nginx_dynamic.json,mount,CVE-2014-5207
+nginx_dynamic.json,mq_notify,CVE-2017-11176
+nginx_dynamic.json,perf_event_open,CVE-2017-6001
+nginx_dynamic.json,pivot_root,CVE-2014-7970
+nginx_dynamic.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+nginx_dynamic.json,restart_syscall,CVE-2014-3180
+nginx_dynamic.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+nginx_dynamic.json,sched_getattr,CVE-2014-9903
+nginx_dynamic.json,semctl,CVE-2010-4083
+nginx_dynamic.json,"semget, msgget, shmget","CVE-2015-7613, CVE-2017-5669"
+nginx_dynamic.json,sendmmsg,CVE-2011-4594
+nginx_dynamic.json,set_thread_area,CVE-2014-8133
+nginx_dynamic.json,setreuid,CVE-2011-3145
+nginx_dynamic.json,setresuid,CVE-2019-18684
+nginx_dynamic.json,shmat,CVE-2017-5669
+nginx_dynamic.json,shmctl,"CVE-2009-0859, CVE-2010-4072"
+nginx_dynamic.json,sigaltstack,CVE-2009-2847
+nginx_dynamic.json,splice,CVE-2009-1961
+nginx_dynamic.json,splice,CVE-2026-31431
+nginx_hybrid.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+nginx_hybrid.json,adjtimex,CVE-2018-11508
+nginx_hybrid.json,bpf,CVE-2016-2383
+nginx_hybrid.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+nginx_hybrid.json,ioprio_get,CVE-2016-7911
+nginx_hybrid.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+nginx_hybrid.json,mount,CVE-2014-5207
+nginx_hybrid.json,perf_event_open,CVE-2017-6001
+nginx_hybrid.json,pivot_root,CVE-2014-7970
+nginx_hybrid.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+nginx_hybrid.json,restart_syscall,CVE-2014-3180
+nginx_hybrid.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+nginx_hybrid.json,sched_getattr,CVE-2014-9903
+nginx_hybrid.json,set_thread_area,CVE-2014-8133
+nginx_static.json,socket (AF_ALG filtered),CVE-2026-31431 (Copy Fail)
+nginx_static.json,adjtimex,CVE-2018-11508
+nginx_static.json,bpf,CVE-2016-2383
+nginx_static.json,io_submit,"CVE-2010-3066, CVE-2019-10125"
+nginx_static.json,ioprio_get,CVE-2016-7911
+nginx_static.json,keyctl,"CVE-2016-0728, CVE-2014-9529"
+nginx_static.json,mount,CVE-2014-5207
+nginx_static.json,perf_event_open,CVE-2017-6001
+nginx_static.json,pivot_root,CVE-2014-7970
+nginx_static.json,ptrace,"CVE-2019-13272, CVE-2018-1000199"
+nginx_static.json,restart_syscall,CVE-2014-3180
+nginx_static.json,rt_(tg)sigqueueinfo,CVE-2011-1182
+nginx_static.json,sched_getattr,CVE-2014-9903
+nginx_static.json,set_thread_area,CVE-2014-8133
